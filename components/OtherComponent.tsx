@@ -2,8 +2,9 @@
 import { useEffect } from "react";
 import { useCounterStore } from "./store";
 
-const setCount = () => {
-  useCounterStore.setState({count: 5})
+const getCount = () => {
+  const count = useCounterStore.getState().count;
+  console.log("Current count value:", count);
 };
 
 export const OtherComponent = () => {
@@ -12,7 +13,7 @@ export const OtherComponent = () => {
   const decrement = useCounterStore((state) => state.decrement);
 
   useEffect(() => {
-    setCount();
+    getCount();
   }, []);
 
   return (
